@@ -60,7 +60,6 @@
               color: #c9d1d9;
           }            
       </style>
-      <script src="https://jsdelivr.net"></script>
   </head>
   <body>
 
@@ -68,7 +67,7 @@
       <h1>> INITIALISIERE GEBURTSTAGS-PROTOKOLL v60.0...</h1>
       <div id="progress" style="color: #58a6ff; margin-bottom: 15px; font-weight: bold;">System-Hack: [░░░░░░░░░░░░] 0%</div>
       <div id="hacker-banner" class="hidden" style="background: #21262d; border-left: 4px solid #39d353; padding: 12px; margin-bottom: 15px; color: #c9d1d9; font-style: italic;"></div>
-      <p>Lieber Papa, ich wünsche dir alles, alles Gute zu deinem Geburtstag und sende dir ganz liebe Grüße von Südamerika nach Ägypten!! Ich habe da ein kleines Geburtstagsgeschenk für dich vorbereitet, doch wie sagt man so schön: im fortgeschrittenen Alter muss man die grauen Zellen ein wenig auf Trab halten😉. Außerdem vermisst du deinen Job wahrscheinlich ganz sehr und ich muss mich ja schließlich auch auf einen der möglichen Studiengänge vorbereiten. Deshalb hielt ich es für das Beste, dass du, um dein Geburtstagsgeschenk freischalten zu können, erst ein paar Sicherheitsfragen für mich lösen musst... (ps: schreibe alle Antworten immer in Kleinbuchstaben! pps: bei Fragen, wenden Sie sich bitte an Ihre bessere Hälfte, die steht Ihnen mit Sicherheit mit Rat und Tat zur Seite 😉)</p>
+      <p>Lieber Papa, ich wünsche dir alles, alles Gute zu deinem Geburtstag und sende dir ganz liebe Grüße von Südamerika nach Ägypten!! Ich habe da ein kleines Geburtstagsgeschenk für dich vorbereitet, doch wie sagt man so schön: im fortgeschrittenen Alter muss man die grauen Zellen ein wenig auf Trab halten😉. Außerdem vermisst du deinen Job wahrscheinlich ganz sehr und ich muss mich ja schließlich auch auf einen der möglichen Studiengänge vorbereiten. Deshalb hielt ich es für das Beste, dass du, um dein Geburtstagsgeschenk freischalten zu können, erst ein paar Sicherheitsfragen für mich lösen musst... (ps: bei Fragen, wenden Sie sich bitte an Ihre bessere Hälfte, die steht Ihnen mit Sicherheit mit Rat und Tat zur Seite 😉. Ansonsten gibt es bei 2 Fehlversuchen auch kleine Tipps für unseren Super Hacker...)</p>
 
       <!-- RÄTSEL 1 -->
       <div id="step1">
@@ -213,7 +212,7 @@
 
       //  LUSTIGE HACKER-KOMMENTARE NACH RICHTIGER ANTWORT (optional, leer lassen = kein Kommentar)
       const hackerKommentare = {
-          1: "> SYSTEM-NOTIZ: 10 Jahre später klingt 'Sechzi' funktioniert leider nicht mehr - Glück gehabt 😉 Wir sprechen uns dann beim 'Hunni' wieder ...",
+          1: "> SYSTEM-NOTIZ: 10 Jahre später funktioniert 'Sechzi' leider nicht mehr - Glück gehabt 😉. Wir sprechen uns dann beim 'Hunni' wieder ...",
           2: "> DATENBANK-TREFFER: 90 DM für eine lebenslange Leidenschaft – beste Investition! ps: keine Gewähr für die Richtigkeit von Omas Geschichten 😉",
           3: "> AUDIO-CHECK: Vom Quetschkommoden-Schwerstarbeiter zum Tasten-Virtuosen",
           4: "> HARDWARE-SCAN: R2D2-Bauplan erfolgreich in der Erinnerung gefunden!",
@@ -293,6 +292,31 @@
           const balkenVoll = '█'.repeat(geschafft);
           const balkenLeer = '░'.repeat(12 - geschafft);
           document.getElementById('progress').innerText = `System-Hack: [${balkenVoll}${balkenLeer}] ${prozent}%`;
+      }
+      // KONFETTI
+      function confetti() {
+          const farben = ['#39d353', '#58a6ff', '#f85149', '#e3b341', '#bc8cff', '#ff7b72'];
+          for (let i = 0; i < 120; i++) {
+              const p = document.createElement('div');
+              p.style.position = 'fixed';
+              p.style.left = Math.random() * 100 + 'vw';
+              p.style.top = '-15px';
+              p.style.width = (Math.random() * 8 + 6) + 'px';
+              p.style.height = (Math.random() * 8 + 6) + 'px';
+              p.style.backgroundColor = farben[Math.floor(Math.random() * farben.length)];
+              p.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+              p.style.zIndex = '9999';
+              p.style.pointerEvents = 'none';
+              document.body.appendChild(p);
+
+              const dauer = Math.random() * 2000 + 2500;
+              p.animate([
+                  { transform: 'translate(0, 0) rotate(0deg)', opacity: 1 },
+                  { transform: `translate(${(Math.random() - 0.5) * 200}px, 105vh) rotate(${Math.random() * 720}deg)`, opacity: 0.2 }
+              ], { duration: dauer, easing: 'ease-out' });
+
+              setTimeout(() => p.remove(), dauer);
+          }
       }
   </script>
   
