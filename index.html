@@ -67,6 +67,7 @@
   <div class="terminal">
       <h1>> INITIALISIERE GEBURTSTAGS-PROTOKOLL v60.0...</h1>
       <div id="progress" style="color: #58a6ff; margin-bottom: 15px; font-weight: bold;">System-Hack: [░░░░░░░░░░░░] 0%</div>
+      <div id="hacker-banner" class="hidden" style="background: #21262d; border-left: 4px solid #39d353; padding: 12px; margin-bottom: 15px; color: #c9d1d9; font-style: italic;"></div>
       <p>Lieber Papa, ich wünsche dir alles, alles Gute zu deinem Geburtstag und sende dir ganz liebe Grüße von Südamerika nach Ägypten!! Ich habe da ein kleines Geburtstagsgeschenk für dich vorbereitet, doch wie sagt man so schön: im fortgeschrittenen Alter muss man die grauen Zellen ein wenig auf Trab halten😉. Außerdem vermisst du deinen Job wahrscheinlich ganz sehr und ich muss mich ja schließlich auch auf einen der möglichen Studiengänge vorbereiten. Deshalb hielt ich es für das Beste, dass du, um dein Geburtstagsgeschenk freischalten zu können, erst ein paar Sicherheitsfragen für mich lösen musst... (ps: schreibe alle Antworten immer in Kleinbuchstaben! pps: bei Fragen, wenden Sie sich bitte an Ihre bessere Hälfte, die steht Ihnen mit Sicherheit mit Rat und Tat zur Seite 😉)</p>
 
       <!-- RÄTSEL 1 -->
@@ -169,7 +170,7 @@
       <!-- FINALES GESCHENK --!>
       <div id="final" class="hidden">
           <h1>> ZUGRIFF GEWÄHRT! HAPPY BIRTHDAY! 🎉</h1>
-          <div class"gift-box">
+          <div class="gift-box">
               <h2 style="color:#58a6ff; margin-top:0;">Dein Gutschein:</h2>
               <p><strong>Tickets für das ’Tribute Legends Open Air’ in Bremen!</strong></p>
               <p>Sobald ich wieder zurück bin, holen wir das Feiern gebührend nach und werden einen gemeinsamen Abend mit Musik von den Eagles, Bruce Springsteen und Fleetwood Mac an der Seebühne in Bremen verbringen. Halte dir also den 8. August 2027 frei!!😘</p>
@@ -194,36 +195,36 @@
           12: ["fischerhut", "weißer fischerhut", "heller fischerhut", "fischer hut", "heller fischer hut", "mein fischerhut", "hut", "mein hut", "weißer hut", "heller hut"]
       };
 
-      // HIER DEINE TIPPS (erscheinen nach 2 Fehlversuchen als Button)
+      // TIPPS (erscheinen nach 2 Fehlversuchen als Button)
       const tipps = {
           1: "Klingt wie ein 50-Euro-Schein im Slang...",
-          2: "Da schwimmt heute noch was drin rum!",
-          3: "Erst Quetschkommode im Stehen, dann Tasten im Sitzen.",
-          4: "Deutscher Klassiker aus dem Schwarzwald – nicht Lego!",
-          5: "Ein echter amerikanischer Straßenkreuzer von Chevrolet...",
-          6: "Englische Synthie-Pop-Band mit 'Tierhandlung' im Namen.",
-          7: "Welche Tiere machen im Urwald richtig Krach?",
+          2: "Mama liebt das Hobby ganz besonders wenn du es in der Küche praktizierst...",
+          3: "Erst Quetschkommode im Stehen, dann Tasten im Sitzen",
+          4: "Der Name vereint zwei deiner Hobbys",
+          5: "Hierfür gibt es keinen Tipp...",
+          6: "Also wenn selbst Mama das nicht weiß...",
+          7: "Komm schon, da bin ich jetzt etwas enttäuscht...",
           8: "V _ _   W _ _ _ _   L _ _ _ _ _ _",
-          9: "Helge Schneider hat darüber sogar ein Lied gesungen!",
-          10: "The Man in Black!",
-          11: "Ein kleines Schweinchen mit ordentlichem Bauch...",
-          12: "Kopfbedeckung – perfekt für die Sonne in Ägypten!"
+          9: "Helge Schneider hat darüber sogar ein Lied gesungen! (sagt mir zwar nichts, aber das behauptet KI hahaha)",
+          10: "Hey Siri, spiele _ _ _ _ _ _   _ _ _ _ von Spotify",
+          11: "Die liefen sogar auf dem Ponyhof rum...",
+          12: "Jetzt tu nicht so, als hättest du das vergessen!! So häufig, wie ich dich damit schon genervt habe hahaha"
       };
 
-      // HIER LUSTIGE HACKER-KOMMENTARE NACH RICHTIGER ANTWORT (optional, leer lassen = kein Kommentar)
+      //  LUSTIGE HACKER-KOMMENTARE NACH RICHTIGER ANTWORT (optional, leer lassen = kein Kommentar)
       const hackerKommentare = {
-          1: "> SYSTEM-NOTIZ: 10 Jahre später klingt 'Sechzi' irgendwie nicht ganz so cool...",
-          2: "> DATENBANK-TREFFER: 90 DM für eine lebenslange Leidenschaft – beste Investition!",
-          3: "> AUDIO-CHECK: Vom Quetschkommoden-Schwerstarbeiter zum Tasten-Virtuosen.",
+          1: "> SYSTEM-NOTIZ: 10 Jahre später klingt 'Sechzi' funktioniert leider nicht mehr - Glück gehabt 😉 Wir sprechen uns dann beim 'Hunni' wieder ...",
+          2: "> DATENBANK-TREFFER: 90 DM für eine lebenslange Leidenschaft – beste Investition! ps: keine Gewähr für die Richtigkeit von Omas Geschichten 😉",
+          3: "> AUDIO-CHECK: Vom Quetschkommoden-Schwerstarbeiter zum Tasten-Virtuosen",
           4: "> HARDWARE-SCAN: R2D2-Bauplan erfolgreich in der Erinnerung gefunden!",
           5: "> MOTOR-START: V8-Sound wird abgespielt... Brumm brumm!",
-          6: "> MUSIK-FILTER: Mama schmunzelt bestimmt gerade mit.",
+          6: "> MUSIK-FILTER: Endlich etwas, das wir auch alle gemeinsam hören können",
           7: "> WARNUNG: Bitte Lautstärke prüfen, falls Mama in Hörweite ist!",
           8: "> PLAYLIST-UPDATE: Exzellenter Musikgeschmack bestätigt!",
           9: "> KALORIEN-ALARM: Ein gutes Käsebrot geht einfach immer.",
           10: "> SPÜLMASCHINEN-MODUS: 'Ring of Fire' erfolgreich gestartet.",
-          11: "> TIER-DATENBANK: Definitiv cooler als jedes Pony!",
-          12: ""
+          11: "> TIER-DATENBANK: Definitiv das außergewöhnlichste Lieblingstier!",
+          12: "> EIGENTUMS-TRANSFER INITIIERT: Trojaner 'Fischerhut_Klau.exe' wurde erfolgreich installiert. Rückgabe ausgeschlossen! Wartet auf weitere Updates..."
       };
 
       // Zählt Fehlversuche pro Frage
