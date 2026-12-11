@@ -179,179 +179,120 @@
   </div>
 
   <script>
-      const loesung1 = ["fuffi", "fuffie", "fufi", "fufie"];
-      const loesung2 = ["aquarium", "ein aquarium"];
-      const loesung3 = ["akkordeon und klavier", "akkordeon & klavier", "klavier und akkordeon", "klavier & akkordeon"];
-      const loesung4 = ["fischertechnik", "fischer technik"];
-      const loesung5 = ["chevy caprice classic", "ein chevy caprice classic"];
-      const loesung6 = ["pet shop boys"];
-      const loesung7 = ["affenmusik", "affen musik"];
-      const loesung8 = ["von wegen lisbeth"];
-      const loesung9 = ["käsebrot", "käse brot"];
-      const loesung10 = ["johnny cash"];
-      const loesung11 = ["hängebauchschwein", "hängebauch schwein", "ein hängebauchschwein", "ein hängebauch schwein"];
-      const loesung12 = ["fischerhut", "weißer fischerhut", "heller fischerhut", "fischer hut", "heller fischer hut", "mein fischerhut", "hut", "mein hut", "weißer hut", "heller hut"];
-      
-      function check1() {
-          const val = document.getElementById('ans1').value.trim().toLowerCase();
-          if (loesung1.includes(val)) {
-              document.getElementById('step1').classList.add('hidden');
-              document.getElementById('step2').classList.remove('hidden');
-          } else {
-              document.getElementById('err1').innerText = "> Zugriff verweigert. Versuche es nochmal!";
-          }
-      }
-      
-      function check2() {
-          const val = document.getElementById('ans2').value.trim().toLowerCase();
-          if (loesung2.includes(val)) {
-              document.getElementById('step2').classList.add('hidden');
-              document.getElementById('step3').classList.remove('hidden');
-          } else {
-              document.getElementById('err2').innerText = "> Zugriff verweigert. Versuche es nochmal!";
-          }
-      }
+      const loesungen = {
+          1: ["fuffi", "fuffie", "fufi", "fufie"],
+          2: ["aquarium", "ein aquarium"],
+          3: ["akkordeon und klavier", "akkordeon & klavier"],
+          4: ["fischertechnik", "fischer technik"],
+          5: ["chevy caprice classic", "ein chevy caprice classic"],
+          6: ["pet shop boys"],
+          7: ["affenmusik", "affen musik"],
+          8: ["von wegen lisbeth"],
+          9: ["käsebrot", "käse brot"],
+          10: ["johnny cash"],
+          11: ["hängebauchschwein", "hängebauch schwein"],
+          12: ["fischerhut", "weißer fischerhut", "heller fischerhut", "fischer hut", "heller fischer hut", "mein fischerhut", "hut", "mein hut", "weißer hut", "heller hut"]
+      };
 
-      function check3() {
-          const val = document.getElementById('ans3').value.trim().toLowerCase();
-          if (loesung3.includes(val)) {
-              document.getElementById('step3').classList.add('hidden');
-              document.getElementById('step4').classList.remove('hidden');
-          } else {
-              document.getElementById('err3').innerText = "> Zugriff verweigert. Versuche es nochmal!";
-          }
-      }
-      
-      function check4() {
-          const val = document.getElementById('ans4').value.trim().toLowerCase();
-          if (loesung4.includes(val)) {
-              document.getElementById('step4').classList.add('hidden');
-              document.getElementById('step5').classList.remove('hidden');
-          } else {
-              document.getElementById('err4').innerText = "> Zugriff verweigert. Versuche es nochmal!";
-          }
-      }
+      // HIER DEINE TIPPS (erscheinen nach 2 Fehlversuchen als Button)
+      const tipps = {
+          1: "Klingt wie ein 50-Euro-Schein im Slang...",
+          2: "Da schwimmt heute noch was drin rum!",
+          3: "Erst Quetschkommode im Stehen, dann Tasten im Sitzen.",
+          4: "Deutscher Klassiker aus dem Schwarzwald – nicht Lego!",
+          5: "Ein echter amerikanischer Straßenkreuzer von Chevrolet...",
+          6: "Englische Synthie-Pop-Band mit 'Tierhandlung' im Namen.",
+          7: "Welche Tiere machen im Urwald richtig Krach?",
+          8: "V _ _   W _ _ _ _   L _ _ _ _ _ _",
+          9: "Helge Schneider hat darüber sogar ein Lied gesungen!",
+          10: "The Man in Black!",
+          11: "Ein kleines Schweinchen mit ordentlichem Bauch...",
+          12: "Kopfbedeckung – perfekt für die Sonne in Ägypten!"
+      };
 
-      function check5() {
-          const val = document.getElementById('ans5').value.trim().toLowerCase();
-          if (loesung5.includes(val)) {
-              document.getElementById('step5').classList.add('hidden');
-              document.getElementById('step6').classList.remove('hidden');
-          } else {
-              document.getElementById('err5').innerText = "> Systemfehler! Das solltest du wissen!";
-          }
-      }
-      
-      function check6() {
-          const val = document.getElementById('ans6').value.trim().toLowerCase();
-          if (loesung6.includes(val)) {
-              document.getElementById('step6').classList.add('hidden');
-              document.getElementById('step7').classList.remove('hidden');
-          } else {
-              document.getElementById('err6').innerText = "> Zugriff verweigert. Versuche es nochmal!(oder frag Mama 😉)";
-          }
-      }
+      // HIER LUSTIGE HACKER-KOMMENTARE NACH RICHTIGER ANTWORT (optional, leer lassen = kein Kommentar)
+      const hackerKommentare = {
+          1: "> SYSTEM-NOTIZ: 10 Jahre später klingt 'Sechzi' irgendwie nicht ganz so cool...",
+          2: "> DATENBANK-TREFFER: 90 DM für eine lebenslange Leidenschaft – beste Investition!",
+          3: "> AUDIO-CHECK: Vom Quetschkommoden-Schwerstarbeiter zum Tasten-Virtuosen.",
+          4: "> HARDWARE-SCAN: R2D2-Bauplan erfolgreich in der Erinnerung gefunden!",
+          5: "> MOTOR-START: V8-Sound wird abgespielt... Brumm brumm!",
+          6: "> MUSIK-FILTER: Mama schmunzelt bestimmt gerade mit.",
+          7: "> WARNUNG: Bitte Lautstärke prüfen, falls Mama in Hörweite ist!",
+          8: "> PLAYLIST-UPDATE: Exzellenter Musikgeschmack bestätigt!",
+          9: "> KALORIEN-ALARM: Ein gutes Käsebrot geht einfach immer.",
+          10: "> SPÜLMASCHINEN-MODUS: 'Ring of Fire' erfolgreich gestartet.",
+          11: "> TIER-DATENBANK: Definitiv cooler als jedes Pony!",
+          12: ""
+      };
 
-      function check7() {
-          const val = document.getElementById('ans7').value.trim().toLowerCase();
-          if (loesung7.includes(val)) {
-              document.getElementById('step7').classList.add('hidden');
-              document.getElementById('step8').classList.remove('hidden');
-          } else {
-              document.getElementById('err7').innerText = "> Systemfehler! Das solltest du wissen!";
-          }
-      }
-      
-      function check8() {
-          const val = document.getElementById('ans8').value.trim().toLowerCase();
-          if (loesung8.includes(val)) {
-              document.getElementById('step8').classList.add('hidden');
-              document.getElementById('step9').classList.remove('hidden');
-          } else {
-              document.getElementById('err8').innerText = "> Zugriff verweigert. Versuche es nochmal!";
-          }
-      }
-        
-       function check9() {
-          const val = document.getElementById('ans9').value.trim().toLowerCase();
-          if (loesung9.includes(val)) {
-              document.getElementById('step9').classList.add('hidden');
-              document.getElementById('step10').classList.remove('hidden');
-          } else {
-              document.getElementById('err9').innerText = "> Systemfehler! Das solltest du wissen!";
-          }
-      }
+      // Zählt Fehlversuche pro Frage
+      const fehlversuche = { 1:0, 2:0, 3:0, 4:0, 5:0, 6:0, 7:0, 8:0, 9:0, 10:0, 11:0, 12:0 };
 
-       function check10() {
-          const val = document.getElementById('ans10').value.trim().toLowerCase();
-          if (loesung10.includes(val)) {
-              document.getElementById('step10').classList.add('hidden');
-              document.getElementById('step11').classList.remove('hidden');
-          } else {
-              document.getElementById('err10').innerText = "> Zugriff verweigert. Versuche es nochmal!";
-          }
-      }
-
-       function check11() {
-          const val = document.getElementById('ans11').value.trim().toLowerCase();
-          if (loesung11.includes(val)) {
-              document.getElementById('step11').classList.add('hidden');
-              document.getElementById('step12').classList.remove('hidden');
-          } else {
-              document.getElementById('err11').innerText = "> Zugriff verweigert. Versuche es nochmal!";
-          }
-      }
-
-      function check12() {
-          const val = document.getElementById('ans12').value.trim().toLowerCase();
-          if (loesung12.includes(val)) {
-              document.getElementById('step12').classList.add('hidden');
-              document.getElementById('final').classList.remove('hidden');
-          } else {
-              document.getElementById('err12').innerText = "> Systemfehler! Das solltest du wissen!";
-          }
-      }
-      // 1. enter-taste für alle input-felder aktivieren
+      // Erstellt die 12 Check-Funktionen automatisch
       for (let i = 1; i <= 12; i++) {
+          window['check' + i] = function() {
+              const val = document.getElementById('ans' + i).value.trim().toLowerCase();
+              const errElement = document.getElementById('err' + i);
+
+              if (loesungen[i].includes(val)) {
+                  // Hacker-Kommentar anzeigen (falls vorhanden)
+                  const banner = document.getElementById('hacker-banner');
+                  if (hackerKommentare[i]) {
+                      banner.innerText = hackerKommentare[i];
+                      banner.classList.remove('hidden');
+                  } else {
+                      banner.classList.add('hidden');
+                  }
+
+                  // Nächsten Schritt anzeigen
+                  document.getElementById('step' + i).classList.add('hidden');
+                  updateProgress(i);
+
+                  if (i < 12) {
+                      document.getElementById('step' + (i + 1)).classList.remove('hidden');
+                      document.getElementById('ans' + (i + 1)).focus(); // Cursor direkt ins nächste Feld!
+                  } else {
+                      document.getElementById('final').classList.remove('hidden');
+                      confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 } });
+                  }
+              } else {
+                  fehlversuche[i]++;
+                  errElement.innerText = "> Zugriff verweigert. Versuche es nochmal!";
+
+                  // Nach 2 Fehlversuchen den Mama-Joker-Button einblenden
+                  if (fehlversuche[i] >= 2 && !document.getElementById('tipp-btn-' + i)) {
+                      const tippBtn = document.createElement('button');
+                      tippBtn.id = 'tipp-btn-' + i;
+                      tippBtn.innerText = "🆘 Mama-Joker / System-Tipp anfordern";
+                      tippBtn.style.background = "#1f6feb";
+                      tippBtn.style.marginTop = "5px";
+                      tippBtn.onclick = function() {
+                          errElement.innerText = "> SYSTEM-TIPP: " + tipps[i];
+                      };
+                      errElement.parentNode.appendChild(tippBtn);
+                  }
+              }
+          };
+
+          // Enter-Taste für jedes Eingabefeld aktivieren
           const inputFeld = document.getElementById('ans' + i);
           if (inputFeld) {
               inputFeld.addEventListener('keypress', function(event) {
                   if (event.key === 'Enter') {
                       event.preventDefault();
-                      this.nextElementSibling.click();
+                      window['check' + i]();
                   }
               });
           }
       }
 
-      // 2. Fortschrittsbalken und Konfetti automatisch aktualisieren
-      const originalCheck12 = check12;
-      check12 = function() {
-          originalCheck12();
-          if (!document.getElementById('final').classList.contains('hidden')) {
-              updateProgress(12);
-              confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 } });
-          }
-      };
-
-      // 3. Überwacht alle Schritte für den Ladebalken
-      setInterval(() => {
-          for (let i = 1; i <= 12; i++) {
-              const step = document.getElementById('step' + i);
-              if (step && !step.classList.contains('hidden')) {
-                  updateProgress(i - 1);
-                  break;
-              }
-          }
-      }, 300);
-
       function updateProgress(geschafft) {
           const prozent = Math.round((geschafft / 12) * 100);
           const balkenVoll = '█'.repeat(geschafft);
           const balkenLeer = '░'.repeat(12 - geschafft);
-          document.getElementById('progress').innerText = System-Hack: [${balkenVoll}${balkenLeer}] ${prozent}%`;
+          document.getElementById('progress').innerText = `System-Hack: [${balkenVoll}${balkenLeer}] ${prozent}%`;
       }
-      
   </script>
   
   </body>
