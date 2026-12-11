@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+      <meta charset="UTF-8>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>System-Update v60.0</title>
+      <style>
+          body {
+              background-color: #0d1117;
+              color: #39d353;
+              font-family: 'Courier New', Courier, monospace;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              min-height: 100vh;
+              margin: 0;
+              padding: 20px;
+          }
+          .terminal {
+              max-width: 600px;
+              width: 100%;
+              border: 1px solid #30363d;
+              border-radius: 8px;
+              padding: 25px;
+              background-color: #161b22;
+              box-shadow: 0 0 20px rgba(57, 211, 83, 0.15);
+          }
+          h1 { font-size: 1.4rem; margin-top: 0; color: #58a6ff; }
+          p { line-height: 1.5; }
+          input {
+              background: #0d1117;
+              border: 1px solid #39d353;
+              color: #39d353;
+              padding: 10px;
+              font-family: inherit;
+              font-size: 1rem;
+              width: calc(100% - 24px);
+              margin: 10px 0;
+              border-radius: 4px;
+          }
+          button {
+              background: #238636;
+              color: white;
+              border: none;
+              padding: 10px 20px;
+              font-family: inherit;
+              font-size: 1rem;
+              width: calc(100% - 24px);
+              margin: 10px 0;
+              border-radius: 4px;
+          }
+          button:hover { background: #2ea043; }
+          .hidden { display: none; }
+          .error { color: #f85149; margin-top: 10px; font-size: 0.9rem; }
+          .gift-box {
+              border: 2px dashed #58a6ff;
+              padding: 20px;
+              margin-top: 20px;
+              border-radius: 8px;
+              color: #c9d1d9;
+          }            
+      </style>
+  </head>
+  <body>
+
+  <div class="terminal">
+      <h1>> INITIALISIERE GEBURTSTAGS-PROTOKOLL v60.0...</h1>
+      <p>Lieber Papa, ich wünsche dir alles, alles Gute zu deinem Geburtstag und sende dir ganz liebe Grüße von Südamerika nach Ägypten!! Ich habe da ein kleines Geburtstagsgeschenk für dich vorbereitet, doch wie sagt man so schön: im fortgeschrittenen Alter muss man die grauen Zellen ein wenig auf Trab halten😉. Außerdem vermisst du deinen Job wahrscheinlich ganz sehr und ich muss mich ja schließlich auch auf einen der möglichen Studiengänge vorbereiten  Deshalb hielt ich es für das Beste, dass du, um dein Geburtstagsgeschenk freischalten zu können, erst ein paar Sicherheitsfragen für mich lösen musst... (ps: bei Fragen, wenden Sie sich bitte an Ihre bessere Hälfte, die steht Ihnen mit Sicherheit mit Rat und Tat zur Seite 😉)</p>
+
+      <!-- RÄTSEL 1 -->
+      <div id="step1">
+          <p><strong>[Rätsel1/12]:</strong> Zehn Jahre ist es her, mal sehen, ob du dich noch erinnern kannst: Wie habe ich dich zu deinem 50. Geburtstag den gesamten Tag genannt?</p>
+          <input type="text" id=ans1" placeholder="Antwort...">
+          <button onclick="check1()">Code prüfen</button>
+          <p id="err1" class="error"></p>
+      </div>
+
+      <!-- Rätsel 2 -->
+      <div id="step2" class="hidden">
+          <p><strong>[Rätsel 2/12]:</strong> Tauchen wir noch weiter in die Vergangenheit ein: ich habe gehört, dass du am 7. Januar 1975 anstatt eine große Geburtstagsfeier mit deinen Freunden zu veranstalten mit dem Opa zusammen unterwegs warst, um etwas zu kaufen. Später seist du dann zu Oma gelaufen und hättest ihr ganz stolz berichtet, dass ihr auch nicht viel Geld ausgegeben hättet - nur 70DM plus die 20DM von dir, die die Oma noch abrechnen müsse. Was habt ihr damals gekauft, das der Anfang einer bis heute andauernden Ära werden sollte?</p>
+          <input type="text" id="ans2" placeholder="Antwort...">
+          <button onclick="check2()">Code prüfen</button>
+          <p id="err2" class="error"></p>
+      </div>
+
+      <!-- Rätsel3 --!>
+      <div id="step3" class="hidden">
+          <p><strong>[Rätsel 3/12]:</strong> Früher musstest du dich beim Musik machen noch richtig körperlich anstrengen, jetzt hast du dich dazu entschieden, dabei bequem zu sitzen. Deine Musikalische Laufbahn in zwei Instrumenten… (Tippzum Schreiben: … und …)</p>
+          <input type="text" id="ans3" placeholder="Antwort...">
+          <button onclick="check3()">Code prüfen</button>
+          <p id="err3" class="error"></p>
+      </div>
+
+      <!-- Rätsel4 --!>
+      <div id="step4" class="hidden">
+          <p><strong>[Rätsel 4/12]:</strong> Egal ob als Kind oder Erwachsener: du hattest schon immer ein technisches Händchen. Meine Lieblings Erinnerung ist und bleibt aber der R2D2, den wir gemeinsam gebaut haben. Wie hieß dieses Spielzeug, das du vermutlich noch bis heute besitzt? </p>
+          <input type="text" id="ans4" placeholder="Antwort...">
+          <button onclick="check4()">Code prüfen</button>
+          <p id="err4" class="error"></p>
+      </div>
+
+      <!-- Rätsel5 --!>
+      <div id="step5" class="hidden">
+          <p><strong>[Rätsel 5/12]:</strong> Gehen wir ein wenig weiter in der Zeit: Was war dein erstes Auto in den USA, das du niemals vergessen wirst? Ein… </p>
+          <input type="text" id="ans5" placeholder="Antwort...">
+          <button onclick="check5()">Code prüfen</button>
+          <p id="err5" class="error"></p>
+      </div>
+
+      <!-- Rätsel6 --!>
+      <div id="step6" class="hidden">
+          <p><strong>[Rätsel 6/12]:</strong> Wie heißt die Band, die ich mit Mama und dir verbinde? (Ich war damals echt völlig geflasht, als ihr mir in Hamburg das erste Mal den Namen gezeigt habt und finde ihn noch bis heute super lustig)</p>
+          <input type="text" id="ans6" placeholder="Antwort...">
+          <button onclick="check6()">Code prüfen</button>
+          <p id="err6" class="error"></p>
+      </div>
+
+      <!-- Rätsel7 --!>
+      <div id="step7" class="hidden">
+          <p><strong>[Rätsel 7/12]:</strong> Und wie nennt Mama Musik, die wir nur spielen dürfen, wenn sie nicht zu Hause ist?</p>
+          <input type="text" id="ans7" placeholder="Antwort...">
+          <button onclick="check7()">Code prüfen</button>
+          <p id="err7" class="error"></p>
+      </div>
+
+      <!-- Rätsel8 --!>
+      <div id="step8" class="hidden">
+          <p><strong>[Rätsel 8/12]:</strong> Mit welcher neuen deutschen Band kann man uns beide sehr glücklich machen, da sie so coole Texte hat und die Musik einfach immer dazu passt? (Tipp: Drei Wörter, insgesamt 15 Buchstaben)</p>
+          <input type="text" id="ans8" placeholder="Antwort...">
+          <button onclick="check8()">Code prüfen</button>
+          <p id="err8" class="error"></p>
+      </div>
+
+      <!-- Rätsel9 --!>
+      <div id="step9" class="hidden">
+          <p><strong>[Rätsel 9/12]:</strong> Mit welchem Essen kann man dich immer glücklich machen?</p>
+          <input type="text" id="ans9" placeholder="Antwort...">
+          <button onclick="check9()">Code prüfen</button>
+          <p id="err9" class="error"></p>
+      </div>
+
+      <!-- Rätsel10 --!>
+      <div id="step10" class="hidden">
+          <p><strong>[Rätsel 10/12]:</strong> Welche Musik muss beim Abwasch immer laufen? </p>
+          <input type="text" id="ans10" placeholder="Antwort...">
+          <button onclick="check10()">Code prüfen</button>
+          <p id="err10" class="error"></p>
+      </div>
+
+      <!-- Rätsel11 --!>
+      <div id="step10" class="hidden">
+          <p><strong>[Rätsel 11/12]:</strong> In der Zeit, als ich noch zum Ponyhof gegangen bin, hast du mir immer von deinem außergewöhnlichen Lieblingstier erzählt, das da wäre…</p>
+          <input type="text" id="ans11" placeholder="Antwort...">
+          <button onclick="check11()">Code prüfen</button>
+          <p id="err11" class="error"></p>
+      </div>
+
+      <!-- Rätsel12 --!>
+      <div id="step12" class="hidden">
+          <p><strong>[Rätsel 12/12]:</strong> Fasst geschafft!! Nur noch eine letzte Sache: Es gibt da ein Kleidungsstück, auf das ich es schon etwas länger abgesehen habe. Welches meine ich? (Nur, um es dir nochmal in Erinnerung zu rufen 😉) </p>
+          <input type="text" id="ans12" placeholder="Antwort...">
+          <button onclick="check12()">Code prüfen</button>
+          <p id="err12" class="error"></p>
+      </div>
+
+    
+      <!-- FINALES GESCHENK --!>
+      <div id="final" class="hidden">
+          <h1>> ZUGRIFF GEWÄHRT! HAPPY BIRTHDAY! 🎉</h1>
+          <div class"gift-box">
+              <h2 style="color:#58a6ff; margin-top:0;">Dein Gutschein:</h2>
+              <p><strong>Tickets für das ’Tribute Legends Open Air’ an in Bremen!</strong></p>
+              <p>Sobald ich wieder zurück bin, holen wir das Feiern gebührend nach und werden einen gemeinsamen Abend mit Musik von den Eagles, Bruce Springsteen und Fleetwood Mac an der Seebühne in Bremen verbringen. Halte dir also den 8. August 2027 frei!!😘</p>
+              <p>Alles Liebe zum 60. Geburtstag, ich habe dich ganz sehr lieb ❤️</p>
+          </div>
+      </div>
+  </div>
+
+  <script>
+      const loesung1 = "Fuffi";
+      const loesung2 = "Aquarium";
+      const loesung3 = "Akkordeon und Klavier";
+      const loesung4 = "Fischertechnik";
+      const loesung5 = "Chevy Caprice Classic";
+      const loesung6 = "Pet Shop Boys";
+      const loesung7 = "Affenmusik";
+      const loesung8 = "Von Wegen Lisbeth";
+      const loesung9 = "Käsebrot";
+      const loesung10 = "Johnny Cash";
+      const loesung11 = "Hängebauchschwein";
+      const loesung12 = "Fischerhut";
+      
+      function check1() {
+          const val = document.getElementById('ans1').value.trim().toLowerCase();
+          if (val === loesung1) {
+              document.getElementById('step1').classList.add('hidden');
+              document.getElementById('step2').classList.remove('hidden');
+          } else {
+              document.getElementById('err1').innerText = "> Zugriff verweigert. Versuche es nochmal!";
+          }
+      }
+      
+      function check2() {
+          const val = document.getElementById('ans2').value.trim().toLowerCase();
+          if (val === loesung2) {
+              document.getElementById('step2').classList.add('hidden');
+              document.getElementById('step3').classList.remove('hidden');
+          } else {
+              document.getElementById('err2').innerText = "> Zugriff verweigert. Versuche es nochmal!";
+          }
+      }
+
+      function check3() {
+          const val = document.getElementById('ans3').value.trim().toLowerCase();
+          if (val === loesung3) {
+              document.getElementById('step3').classList.add('hidden');
+              document.getElementById('step4').classList.remove('hidden');
+          } else {
+              document.getElementById('err3').innerText = "> Zugriff verweigert. Versuche es nochmal!";
+          }
+      }
+      
+      function check4() {
+          const val = document.getElementById('ans4').value.trim().toLowerCase();
+          if (val === loesung4) {
+              document.getElementById('step4').classList.add('hidden');
+              document.getElementById('step5').classList.remove('hidden');
+          } else {
+              document.getElementById('err4').innerText = "> Zugriff verweigert. Versuche es nochmal!";
+          }
+      }
+
+      function check5() {
+          const val = document.getElementById('ans5').value.trim().toLowerCase();
+          if (val === loesung5) {
+              document.getElementById('step5').classList.add('hidden');
+              document.getElementById('step6').classList.remove('hidden');
+          } else {
+              document.getElementById('err5').innerText = "> Systemfehler! Das solltest du wissen!";
+          }
+      }
+      
+      function check6() {
+          const val = document.getElementById('ans6').value.trim().toLowerCase();
+          if (val === loesung6) {
+              document.getElementById('step6').classList.add('hidden');
+              document.getElementById('step7').classList.remove('hidden');
+          } else {
+              document.getElementById('err6').innerText = "> Zugriff verweigert. Versuche es nochmal!";
+          }
+      }
+
+      function check7() {
+          const val = document.getElementById('ans7').value.trim().toLowerCase();
+          if (val === loesung7) {
+              document.getElementById('step7').classList.add('hidden');
+              document.getElementById('step8').classList.remove('hidden');
+          } else {
+              document.getElementById('err7').innerText = "> Systemfehler! Das solltest du wissen!";
+          }
+      }
+      
+      function check8() {
+          const val = document.getElementById('ans8').value.trim().toLowerCase();
+          if (val === loesung8) {
+              document.getElementById('step8').classList.add('hidden');
+              document.getElementById('step9').classList.remove('hidden');
+          } else {
+              document.getElementById('err8').innerText = "> Zugriff verweigert. Versuche es nochmal!";
+          }
+      }
+        
+       function check9() {
+          const val = document.getElementById('ans9').value.trim().toLowerCase();
+          if (val === loesung9) {
+              document.getElementById('step9').classList.add('hidden');
+              document.getElementById('step10').classList.remove('hidden');
+          } else {
+              document.getElementById('err9').innerText = "> Systemfehler! Das solltest du wissen!";
+          }
+      }
+
+       function check10() {
+          const val = document.getElementById('ans10').value.trim().toLowerCase();
+          if (val === loesung10) {
+              document.getElementById('step10').classList.add('hidden');
+              document.getElementById('step11').classList.remove('hidden');
+          } else {
+              document.getElementById('err10').innerText = "> Zugriff verweigert. Versuche es nochmal!";
+          }
+      }
+
+       function check11() {
+          const val = document.getElementById('ans11').value.trim().toLowerCase();
+          if (val === loesung11) {
+              document.getElementById('step11').classList.add('hidden');
+              document.getElementById('step12').classList.remove('hidden');
+          } else {
+              document.getElementById('err11').innerText = "> Zugriff verweigert. Versuche es nochmal!";
+          }
+      }
+
+      function check12() {
+          const val = document.getElementById('ans12').value.trim().toLowerCase();
+          if (val === loesung12) {
+              document.getElementById('step12').classList.add('hidden');
+              document.getElementById('final').classList.remove('hidden');
+          } else {
+              document.getElementById('err12').innerText = "> Systemfehler! Das solltest du wissen!";
+          }
+      }
+  </script>
+  
+  </body>
+  </html>
+
+
+
+
+
+
+
+
+
+  
