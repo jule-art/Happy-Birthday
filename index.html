@@ -60,11 +60,13 @@
               color: #c9d1d9;
           }            
       </style>
+      <script src="https://jsdelivr.net"></script>
   </head>
   <body>
 
   <div class="terminal">
       <h1>> INITIALISIERE GEBURTSTAGS-PROTOKOLL v60.0...</h1>
+      <div id="progress" style="color: #58a6ff; margin-bottom: 15px; font-weight: bold;">System-Hack: [░░░░░░░░░░░░] 0%</div>
       <p>Lieber Papa, ich wünsche dir alles, alles Gute zu deinem Geburtstag und sende dir ganz liebe Grüße von Südamerika nach Ägypten!! Ich habe da ein kleines Geburtstagsgeschenk für dich vorbereitet, doch wie sagt man so schön: im fortgeschrittenen Alter muss man die grauen Zellen ein wenig auf Trab halten😉. Außerdem vermisst du deinen Job wahrscheinlich ganz sehr und ich muss mich ja schließlich auch auf einen der möglichen Studiengänge vorbereiten. Deshalb hielt ich es für das Beste, dass du, um dein Geburtstagsgeschenk freischalten zu können, erst ein paar Sicherheitsfragen für mich lösen musst... (ps: schreibe alle Antworten immer in Kleinbuchstaben! pps: bei Fragen, wenden Sie sich bitte an Ihre bessere Hälfte, die steht Ihnen mit Sicherheit mit Rat und Tat zur Seite 😉)</p>
 
       <!-- RÄTSEL 1 -->
@@ -83,15 +85,15 @@
           <p id="err2" class="error"></p>
       </div>
 
-      <!-- Rätsel3 -->
+      <!-- Rätsel 3 -->
       <div id="step3" class="hidden">
-          <p><strong>[Rätsel 3/12]:</strong> Früher musstest du dich beim Musik machen noch richtig körperlich anstrengen, jetzt hast du dich dazu entschieden, dabei bequem zu sitzen. Deine Musikalische Laufbahn in zwei Instrumenten… (Tippzum Schreiben: … und …)</p>
+          <p><strong>[Rätsel 3/12]:</strong> Früher musstest du dich beim Musik machen noch richtig körperlich anstrengen, jetzt hast du dich dazu entschieden, dabei bequem zu sitzen. Deine Musikalische Laufbahn in zwei Instrumenten (Tipp zum Schreiben: … und …)</p>
           <input type="text" id="ans3" placeholder="Antwort...">
           <button onclick="check3()">Code prüfen</button>
           <p id="err3" class="error"></p>
       </div>
 
-      <!-- Rätsel4 -->
+      <!-- Rätsel 4 -->
       <div id="step4" class="hidden">
           <p><strong>[Rätsel 4/12]:</strong> Egal ob als Kind oder Erwachsener: du hattest schon immer ein technisches Händchen. Meine Lieblings Erinnerung ist und bleibt aber der R2D2, den wir gemeinsam gebaut haben. Wie hieß dieses Spielzeug, das du vermutlich noch bis heute besitzt? </p>
           <input type="text" id="ans4" placeholder="Antwort...">
@@ -99,7 +101,7 @@
           <p id="err4" class="error"></p>
       </div>
 
-      <!-- Rätsel5 -->
+      <!-- Rätsel 5 -->
       <div id="step5" class="hidden">
           <p><strong>[Rätsel 5/12]:</strong> Gehen wir ein wenig weiter in der Zeit: Was war dein erstes Auto in den USA, das du niemals vergessen wirst? Ein… </p>
           <input type="text" id="ans5" placeholder="Antwort...">
@@ -107,7 +109,7 @@
           <p id="err5" class="error"></p>
       </div>
 
-      <!-- Rätsel6 -->
+      <!-- Rätsel 6 -->
       <div id="step6" class="hidden">
           <p><strong>[Rätsel 6/12]:</strong> Wie heißt die Band, die ich mit Mama und dir verbinde? (Ich war damals echt völlig geflasht, als ihr mir in Hamburg das erste Mal den Namen gezeigt habt und finde ihn noch bis heute super lustig)</p>
           <input type="text" id="ans6" placeholder="Antwort...">
@@ -115,7 +117,7 @@
           <p id="err6" class="error"></p>
       </div>
 
-      <!-- Rätsel7 -->
+      <!-- Rätsel 7 -->
       <div id="step7" class="hidden">
           <p><strong>[Rätsel 7/12]:</strong> Und wie nennt Mama Musik, die wir nur spielen dürfen, wenn sie nicht zu Hause ist?</p>
           <input type="text" id="ans7" placeholder="Antwort...">
@@ -123,7 +125,7 @@
           <p id="err7" class="error"></p>
       </div>
 
-      <!-- Rätsel8 -->
+      <!-- Rätsel 8 -->
       <div id="step8" class="hidden">
           <p><strong>[Rätsel 8/12]:</strong> Mit welcher neuen deutschen Band kann man uns beide sehr glücklich machen, da sie so coole Texte hat und die Musik einfach immer dazu passt? (Tipp: Drei Wörter, insgesamt 15 Buchstaben)</p>
           <input type="text" id="ans8" placeholder="Antwort...">
@@ -131,7 +133,7 @@
           <p id="err8" class="error"></p>
       </div>
 
-      <!-- Rätsel9 -->
+      <!-- Rätsel 9 -->
       <div id="step9" class="hidden">
           <p><strong>[Rätsel 9/12]:</strong> Mit welchem Essen kann man dich immer glücklich machen?</p>
           <input type="text" id="ans9" placeholder="Antwort...">
@@ -139,7 +141,7 @@
           <p id="err9" class="error"></p>
       </div>
 
-      <!-- Rätsel10 -->
+      <!-- Rätsel 10 -->
       <div id="step10" class="hidden">
           <p><strong>[Rätsel 10/12]:</strong> Welche Musik muss beim Abwasch immer laufen? </p>
           <input type="text" id="ans10" placeholder="Antwort...">
@@ -147,7 +149,7 @@
           <p id="err10" class="error"></p>
       </div>
 
-      <!-- Rätsel11 -->
+      <!-- Rätsel 11 -->
       <div id="step11" class="hidden">
           <p><strong>[Rätsel 11/12]:</strong> In der Zeit, als ich noch zum Ponyhof gegangen bin, hast du mir immer von deinem außergewöhnlichen Lieblingstier erzählt, das da wäre…</p>
           <input type="text" id="ans11" placeholder="Antwort...">
@@ -155,7 +157,7 @@
           <p id="err11" class="error"></p>
       </div>
 
-      <!-- Rätsel12 -->
+      <!-- Rätsel 12 -->
       <div id="step12" class="hidden">
           <p><strong>[Rätsel 12/12]:</strong> Fasst geschafft, nur noch eine letzte Sache: Es gibt da ein Kleidungsstück, auf das ich es schon etwas länger abgesehen habe. Welches meine ich? (Nur, um es dir nochmal in Erinnerung zu rufen 😉) </p>
           <input type="text" id="ans12" placeholder="Antwort...">
@@ -171,7 +173,7 @@
               <h2 style="color:#58a6ff; margin-top:0;">Dein Gutschein:</h2>
               <p><strong>Tickets für das ’Tribute Legends Open Air’ in Bremen!</strong></p>
               <p>Sobald ich wieder zurück bin, holen wir das Feiern gebührend nach und werden einen gemeinsamen Abend mit Musik von den Eagles, Bruce Springsteen und Fleetwood Mac an der Seebühne in Bremen verbringen. Halte dir also den 8. August 2027 frei!!😘</p>
-              <p>Alles Liebe zum 60. Geburtstag, ich habe dich ganz sehr lieb ❤️</p>
+              <p>Alles Liebe zum 60. Geburtstag, ich habe dich ganz dolle lieb ❤️</p>
           </div>
       </div>
   </div>
@@ -179,7 +181,7 @@
   <script>
       const loesung1 = ["fuffi", "fuffie", "fufi", "fufie"];
       const loesung2 = ["aquarium", "ein aquarium"];
-      const loesung3 = ["akkordeon und klavier", "akkordeon & klavier"];
+      const loesung3 = ["akkordeon und klavier", "akkordeon & klavier", "klavier und akkordeon", "klavier & akkordeon"];
       const loesung4 = ["fischertechnik", "fischer technik"];
       const loesung5 = ["chevy caprice classic", "ein chevy caprice classic"];
       const loesung6 = ["pet shop boys"];
@@ -187,7 +189,7 @@
       const loesung8 = ["von wegen lisbeth"];
       const loesung9 = ["käsebrot", "käse brot"];
       const loesung10 = ["johnny cash"];
-      const loesung11 = ["hängebauchschwein", "hängebauch schwein"];
+      const loesung11 = ["hängebauchschwein", "hängebauch schwein", "ein hängebauchschwein", "ein hängebauch schwein"];
       const loesung12 = ["fischerhut", "weißer fischerhut", "heller fischerhut", "fischer hut", "heller fischer hut", "mein fischerhut", "hut", "mein hut", "weißer hut", "heller hut"];
       
       function check1() {
@@ -309,6 +311,47 @@
               document.getElementById('err12').innerText = "> Systemfehler! Das solltest du wissen!";
           }
       }
+      // 1. enter-taste für alle input-felder aktivieren
+      for (let i = 1; i <= 12; i++) {
+          const inputFeld = document.getElementById('ans' + i);
+          if (inputFeld) {
+              inputFeld.addEventListener('keypress', function(event) {
+                  if (event.key === 'Enter') {
+                      event.preventDefault();
+                      this.nextElementSibling.click();
+                  }
+              });
+          }
+      }
+
+      // 2. Fortschrittsbalken und Konfetti automatisch aktualisieren
+      const originalCheck12 = check12;
+      check12 = function() {
+          originalCheck12();
+          if (!document.getElementById('final').classList.contains('hidden')) {
+              updateProgress(12);
+              confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 } });
+          }
+      };
+
+      // 3. Überwacht alle Schritte für den Ladebalken
+      setInterval(() => {
+          for (let i = 1; i <= 12; i++) {
+              const step = document.getElementById('step' + i);
+              if (step && !step.classList.contains('hidden')) {
+                  updateProgress(i - 1);
+                  break;
+              }
+          }
+      }, 300);
+
+      function updateProgress(geschafft) {
+          const prozent = Math.round((geschafft / 12) * 100);
+          const balkenVoll = '█'.repeat(geschafft);
+          const balkenLeer = '░'.repeat(12 - geschafft);
+          document.getElementById('progress').innerText = System-Hack: [${balkenVoll}${balkenLeer}] ${prozent}%`;
+      }
+      
   </script>
   
   </body>
